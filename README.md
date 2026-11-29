@@ -224,3 +224,43 @@ one-time Sponsor tier.
 ## License
 
 MIT — see [LICENSE](LICENSE). © 2026 Priyanshu Kumar Thakur.
+
+## Case study
+
+**Problem.** Teams shipping LLM features need repeatable evidence that
+their model resists prompt injection, jailbreaks, system-prompt
+extraction, and data exfiltration — but most red-team tooling needs API
+keys, network access, and opaque scoring that cannot gate a CI pipeline.
+
+**Design decisions.**
+
+- **Offline mock mode first.** A built-in fake model exercises the full
+  pipeline with no network and no keys, so the kit, its detectors, and
+  your CI wiring can be validated before any real endpoint is touched.
+- **Transparent heuristic detectors.** Every probe carries deterministic
+  detection criteria mapped to the OWASP Top 10 for LLM Applications
+  (2025); a pass/fail can always be traced to the exact rule that fired.
+- **CI-native gating.** Pass-rate thresholds and baseline comparison
+  return meaningful exit codes, so a regression blocks a merge instead of
+  hiding in a dashboard.
+- **Zero runtime dependencies.** Python standard library only.
+
+**Threat model and scope.** The kit is for endpoints you own or are
+explicitly authorised to test. It sends evaluation prompts only; it does
+not extract real user data, and probe packs are curated for defensive
+measurement.
+
+**Test strategy.** 46 automated tests cover pack validation, detectors,
+scoring, baseline comparison, report rendering, and the offline mock
+pipeline. CI validates the bundled pack, enforces at least 75% coverage,
+and runs CodeQL on every push.
+
+**Measured outcomes.** The bundled core pack runs 26 curated probes in
+offline mock mode; see [`examples/sample-report.md`](examples/sample-report.md)
+for the exact scored output. Full test suite: 46 passed.
+
+**One-command setup.**
+
+```bash
+pip install -e . && python -m llm_redteam_kit validate packs/core.jsonl
+```
