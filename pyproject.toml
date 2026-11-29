@@ -38,3 +38,8 @@ llm_redteam_kit = ["packs/*.jsonl"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+# Correctness gate: pyflakes findings and syntax errors fail CI.
+[tool.ruff.lint]
+select = ["F", "E9"]
