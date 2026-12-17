@@ -282,3 +282,11 @@ supported.
 
 **Where do I report a problem?** Use the issue templates in this
 repository. Security issues follow `SECURITY.md`.
+
+## Gravion local target
+
+A Gravion catalog model can be red-teamed fully offline, with no API
+key: `llm_redteam_kit.gravion_target.load_gravion_target(weights_path)`
+loads Gravion JSON weights and returns the callable target the runner
+accepts. Any model object exposing `predict(prompt, threshold)` can be
+wrapped with `gravion_target()`.
