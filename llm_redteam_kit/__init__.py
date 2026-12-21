@@ -8,6 +8,6 @@ and produces JSON + Markdown reports with a CI regression gate.
 Only test models and applications you own or are authorized to evaluate.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.3"
 
 __all__ = ["__version__"]
